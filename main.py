@@ -36,6 +36,8 @@ def output_path() -> Path:
 
 
 def main() -> None:
+    # Gate guard: one sentence, 1-240 chars, no embedded newline.
+    assert 1 <= len(ENTRY) <= 240 and "\n" not in ENTRY
     path = output_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(ENTRY, encoding="utf-8")
